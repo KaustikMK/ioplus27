@@ -1,0 +1,32 @@
+[package]
+name = "iosport"
+version = "0.1.0"
+edition = "2021"
+description = "Unified debug CLI for OnePlus 12 iOS port (wraps op10tool and oneios-tool)"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+tokio = { version = "1.40", features = ["full"] }
+anyhow = "1.0"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+byteorder = "1.5"
+crc32fast = "1.4"
+
+# op10tool crate (for native boot debug)
+# op10tool = { git = "https://github.com/akshaynexus/iOSPlus10", package = "op10tool" }
+
+# oneios-tool crates (for hosted boot debug)
+# oneios-tool = { git = "https://github.com/akshaynexus/OneiOS", package = "oneios-tool" }
+
+# Re-export common types from OneiOS crates
+# oneios-image = { git = "https://github.com/akshaynexus/OneiOS", rev = "main" }
+# oneios-phone = { git = "https://github.com/akshaynexus/OneiOS", rev = "main" }
+# oneios-log = { git = "https://github.com/akshaynexus/OneiOS", rev = "main" }
+# oneios-sym = { git = "https://github.com/akshaynexus/OneiOS", rev = "main" }
+
+[profile.release]
+lto = true
+opt-level = 3
