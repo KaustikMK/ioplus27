@@ -749,3 +749,44 @@ build = ["build-arm-driver.py", "Adreno750"]
 outputs = ["build/adreno750/libAdreno750.a"]
 legacy_name = "NativeAdreno"
 legacy_outputs = { "build/native-adreno/libNativeAdreno.a" = "build/adreno750/libAdreno750.a" }
+
+[[component]]
+id = "Drm2Kgsl"
+repository_id = 1426850705
+kind = "driver"
+function = "DRM to KGSL translation layer for Adreno 750"
+scope = "gpu"
+repository = "https://github.com/UniXNU/Drm2Kgsl.git"
+revision = "main"
+path = "drivers/drm2kgsl"
+hardware = ["Adreno 750", "SM8650", "KGSL", "Turnip"]
+os_abi = ["ipados-27.0.1-24A446", "macos-27.3-26C5035r"]
+board_dependencies = ["Adreno750", "AdrenoPM4", "AdrenoFirmware", "ArmSmmu4K"]
+verified_devices = ["waffle"]
+dependencies = ["Adreno750", "AdrenoPM4", "AdrenoFirmware", "ArmSmmu4K"]
+source_files = ["drm2kgsl.cpp"]
+runtime_identifiers = ["Drm2Kgsl", "drm2kgsl.cpp"]
+build_stage = "kernel"
+build = ["build-arm-driver.py", "Drm2Kgsl"]
+outputs = ["build/drm2kgsl/libDrm2Kgsl.a"]
+
+[[component]]
+id = "NativeAdrenoMetal"
+repository_id = 1426849428
+kind = "driver"
+function = "Metal frontend through metal2vulkan-rt and Turnip for Adreno 750"
+scope = "graphics"
+repository = "https://github.com/UniXNU/NativeAdrenoMetal.git"
+revision = "main"
+path = "drivers/NativeAdrenoMetal"
+hardware = ["Turnip Darwin backend", "kernel GPU user-client ABI", "metal2vulkan-rt"]
+os_abi = ["ipados-27.0.1-24A446", "macos-27.3-26C5035r"]
+board_dependencies = ["display integration", "shader cache", "drm2kgsl"]
+verified_devices = ["waffle"]
+dependencies = ["Adreno750", "AdrenoPM4", "Drm2Kgsl"]
+source_files = ["NativeAdrenoMetal.cpp", "bridge/NativeMetalBridge.rs"]
+runtime_identifiers = ["NativeMetal", "NativeAdrenoMetal.cpp", "bridge/NativeMetalBridge.rs", "NativeAdrenoMetal.bundle", "NativeAdrenoMetal", "org.blu-sharky.NativeAdrenoMetal", "libvulkan_freedreno.dylib"]
+build_stage = "payload"
+build = ["build-adreno-metal-plugin.py"]
+outputs = ["build/adreno-metal-plugin/NativeAdrenoMetal.bundle"]
+legacy_name = "NativeMetal"
