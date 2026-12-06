@@ -1,0 +1,4 @@
+AFTER gEfiAcpiTableProtocolGuid
+AFTER gEfiSmbiosProtocolGuid
+AFTER gEfiMemoryAttributeProtocolGuid
+BEFORE gEfiLoadedImageProtocolGuid

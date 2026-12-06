@@ -1,0 +1,4 @@
+AFTER gEfiPeiMemoryDiscoveredPpiGuid
+AFTER gEfiEndOfPeiSignalPpiGuid
+BEFORE gEfiAcpiTableProtocolGuid
+BEFORE gEfiSmbiosProtocolGuid

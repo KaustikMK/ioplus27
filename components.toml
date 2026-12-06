@@ -570,3 +570,182 @@ runtime_identifiers = ["AppleBaseband", "AppleBasebandPCIControl", "AppleBaseban
 build_stage = "kernel"
 build = ["build-qcom-baseband.py"]
 outputs = ["build/qcom-baseband/libQcomBaseband.a"]
+
+[[component]]
+id = "WafflePreflight"
+kind = "driver"
+function = "waffle firmware preflight"
+scope = "board"
+repository = "https://github.com/UniXNU/WafflePreflight.git"
+revision = "main"
+path = "drivers/WafflePreflight"
+hardware = ["OnePlus 12 (waffle)"]
+os_abi = ["UEFI"]
+board_dependencies = ["waffle firmware resources"]
+verified_devices = ["waffle"]
+dependencies = []
+source_files = []
+runtime_identifiers = ["WafflePreflight"]
+build_stage = "firmware"
+build = []
+outputs = []
+
+[[component]]
+id = "WaffleUfs"
+repository_id = 1426850705
+kind = "driver"
+function = "SM8650 UFS transport and waffle persistent storage with bootlog"
+scope = "board"
+repository = "https://github.com/UniXNU/WaffleUfs.git"
+revision = "main"
+path = "drivers/WaffleUfs"
+hardware = ["SM8650 UFS controller", "OnePlus 12 UFS 4.0"]
+os_abi = ["ipados-27.0.1-24A446", "macos-27.3-26C5035r"]
+board_dependencies = ["waffle userdata layout", "SM8650 clocks and SMMU"]
+verified_devices = ["waffle"]
+dependencies = ["VirtioMmioBlock", "VerifiedRoot"]
+source_files = ["WaffleUfs.cpp"]
+runtime_identifiers = ["WaffleUfs", "WaffleUfs.cpp", "org.blu-sharky.WaffleUfs"]
+build_stage = "kernel"
+build = ["build-arm-driver.py", "WaffleUfs"]
+outputs = ["build/waffle-ufs/libWaffleUfs.a"]
+legacy_name = "NativeUfs"
+legacy_outputs = { "build/native-ufs/libNativeUfs.a" = "build/waffle-ufs/libWaffleUfs.a" }
+
+[[component]]
+id = "WaffleTouch"
+repository_id = 1426851990
+kind = "driver"
+function = "Synaptics S3910 touch protocol and waffle sensor configuration"
+scope = "board"
+repository = "https://github.com/UniXNU/WaffleTouch.git"
+revision = "main"
+path = "drivers/WaffleTouch"
+hardware = ["Synaptics S3910"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["waffle sensor matrix and coordinates"]
+verified_devices = ["waffle"]
+dependencies = ["QcomGeniSpi"]
+source_files = ["S3910TouchCore.c"]
+runtime_identifiers = ["NativeSynapticsTouch", "S3910TouchCore.c"]
+build_stage = "embedded"
+build = []
+outputs = []
+legacy_name = "NativeSynapticsTouch"
+
+[[component]]
+id = "WaffleButtons"
+kind = "driver"
+function = "OnePlus 12 buttons and alert slider"
+scope = "board"
+repository = "https://github.com/UniXNU/WaffleButtons.git"
+revision = "main"
+path = "drivers/WaffleButtons"
+hardware = ["OnePlus 12 volume, power, alert slider"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["GPIO interrupts"]
+verified_devices = ["waffle"]
+dependencies = ["QcomGpioLib"]
+source_files = ["WaffleButtons.c"]
+runtime_identifiers = ["WaffleButtons", "WaffleButtons.c"]
+build_stage = "embedded"
+build = []
+outputs = []
+
+[[component]]
+id = "WaffleAudio"
+kind = "driver"
+function = "ADSP AudioReach + NXP TFA9874 audio"
+scope = "board"
+repository = "https://github.com/UniXNU/WaffleAudio.git"
+revision = "main"
+path = "drivers/WaffleAudio"
+hardware = ["SM8650 ADSP AudioReach", "NXP TFA9874"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["ADSP firmware", "I2C for TFA9874"]
+verified_devices = ["waffle"]
+dependencies = ["QcomAdspLib", "QcomI2cLib"]
+source_files = ["WaffleAudio.cpp"]
+runtime_identifiers = ["WaffleAudio", "WaffleAudio.cpp"]
+build_stage = "kernel"
+build = ["build-arm-driver.py", "WaffleAudio"]
+outputs = ["build/waffle-audio/libWaffleAudio.a"]
+
+[[component]]
+id = "WaffleBattery"
+kind = "driver"
+function = "ADSP PMIC battery monitoring"
+scope = "board"
+repository = "https://github.com/UniXNU/WaffleBattery.git"
+revision = "main"
+path = "drivers/WaffleBattery"
+hardware = ["SM8650 PMIC PM8550B"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["SPMI", "ADSP"]
+verified_devices = ["waffle"]
+dependencies = ["QcomSpmiLib", "QcomAdspLib"]
+source_files = ["WaffleBattery.cpp"]
+runtime_identifiers = ["WaffleBattery", "WaffleBattery.cpp"]
+build_stage = "kernel"
+build = ["build-arm-driver.py", "WaffleBattery"]
+outputs = ["build/waffle-battery/libWaffleBattery.a"]
+
+[[component]]
+id = "WaffleHaptic"
+kind = "driver"
+function = "OnePlus 12 haptic driver"
+scope = "board"
+repository = "https://github.com/UniXNU/WaffleHaptic.git"
+revision = "main"
+path = "drivers/WaffleHaptic"
+hardware = ["OnePlus 12 haptic actuator"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["GPIO"]
+verified_devices = ["waffle"]
+dependencies = ["QcomGpioLib"]
+source_files = ["WaffleHaptic.cpp"]
+runtime_identifiers = ["WaffleHaptic", "WaffleHaptic.cpp"]
+build_stage = "kernel"
+build = ["build-arm-driver.py", "WaffleHaptic"]
+outputs = ["build/waffle-haptic/libWaffleHaptic.a"]
+
+[[component]]
+id = "WaffleTorch"
+kind = "driver"
+function = "OnePlus 12 torch/flashlight"
+scope = "board"
+repository = "https://github.com/UniXNU/WaffleTorch.git"
+revision = "main"
+path = "drivers/WaffleTorch"
+hardware = ["OnePlus 12 LED flash"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["GPIO", "PMIC"]
+verified_devices = ["waffle"]
+dependencies = ["QcomGpioLib", "QcomPmicLib"]
+source_files = ["WaffleTorch.cpp"]
+runtime_identifiers = ["WaffleTorch", "WaffleTorch.cpp"]
+build_stage = "kernel"
+build = ["build-arm-driver.py", "WaffleTorch"]
+outputs = ["build/waffle-torch/libWaffleTorch.a"]
+
+[[component]]
+id = "Adreno750"
+repository_id = 1426848889
+kind = "driver"
+function = "A750 kernel GPU driver"
+scope = "gpu"
+repository = "https://github.com/UniXNU/Adreno750.git"
+revision = "main"
+path = "drivers/Adreno750"
+hardware = ["Adreno 750", "SM8650"]
+os_abi = ["ipados-27.0.1-24A446"]
+board_dependencies = ["ZAP firmware", "GPU power policy", "reserved memory"]
+verified_devices = ["waffle"]
+dependencies = ["Sm8650Platform", "AdrenoPM4", "AdrenoFirmware", "ArmSmmu4K"]
+source_files = ["NativeAdrenoService.cpp"]
+runtime_identifiers = ["NativeAdreno", "NativeAdrenoService.cpp", "org.blu-sharky.NativeAdreno", "NativeAdrenoGpuService", "NativeAdrenoSmmuService", "NativeAdrenoGmuService"]
+build_stage = "kernel"
+build = ["build-arm-driver.py", "Adreno750"]
+outputs = ["build/adreno750/libAdreno750.a"]
+legacy_name = "NativeAdreno"
+legacy_outputs = { "build/native-adreno/libNativeAdreno.a" = "build/adreno750/libAdreno750.a" }

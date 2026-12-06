@@ -1,0 +1,39 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = PlatformPei
+  FILE_GUID = 8c8f8f8c-8f8c-8f8c-8f8c-8f8c8f8c8f01
+  MODULE_TYPE = PEIM
+  VERSION_STRING = 1.0
+  ENTRY_POINT = PlatformPeiEntry
+  CONSTRUCTOR = PlatformPeiConstructor
+  DEPEX = PlatformPei.depex
+
+[Sources]
+  PlatformPei.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Silicon/Qualcomm/QualcommPkg.dec
+  Silicium-ACPI/SiliciumAcpiPkg.dec
+
+[LibraryClasses]
+  BaseMemoryLib|MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf
+  BaseLib|MdePkg/Library/BaseLib/BaseLib.inf
+  DebugLib|MdePkg/Library/DebugLib/DebugLib.inf
+  HobLib|MdePkg/Library/HobLib/HobLib.inf
+  PeiServicesLib|MdePkg/Library/PeiServicesLib/PeiServicesLib.inf
+  PcdLib|MdePkg/Library/PcdLib/PcdLib.inf
+  QcomGpioLib|Silicon/Qualcomm/Lib/QcomGpioLib/QcomGpioLib.inf
+  QcomI2cLib|Silicon/Qualcomm/Lib/QcomI2cLib/QcomI2cLib.inf
+  QcomSpmiLib|Silicon/Qualcomm/Lib/QcomSpmiLib/QcomSpmiLib.inf
+  QcomClockLib|Silicon/Qualcomm/Lib/QcomClockLib/QcomClockLib.inf
+  QcomPmicLib|Silicon/Qualcomm/Lib/QcomPmicLib/QcomPmicLib.inf
+  SiliciumPlatformLib|Silicium-ACPI/Silicon/Qualcomm/Lib/SiliciumPlatformLib/SiliciumPlatformLib.inf
+
+[PcdsFixedAtBuild]
+  gEfiMdePkgTokenSpaceGuid.PcdDebugPropertyMask|0x00000000
+  gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x80000000
+
+[Protocols]
+  gEfiPeiPpiDescriptorGuid##gEfiEndOfPeiSignalPpiGuid
+  gEfiPeiPpiDescriptorGuid##gEfiPeiMemoryDiscoveredPpiGuid

@@ -1,0 +1,50 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = PlatformDxe
+  FILE_GUID = 8c8f8f8c-8f8c-8f8c-8f8c-8f8c8f8c8f02
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 1.0
+  ENTRY_POINT = PlatformDxeEntry
+  CONSTRUCTOR = PlatformDxeConstructor
+  DEPEX = PlatformDxe.depex
+
+[Sources]
+  PlatformDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Silicon/Qualcomm/QualcommPkg.dec
+  Silicium-ACPI/SiliciumAcpiPkg.dec
+
+[LibraryClasses]
+  BaseMemoryLib|MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf
+  BaseLib|MdePkg/Library/BaseLib/BaseLib.inf
+  DebugLib|MdePkg/Library/DebugLib/DebugLib.inf
+  UefiBootServicesTableLib|MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib.inf
+  UefiRuntimeServicesTableLib|MdePkg/Library/UefiRuntimeServicesTableLib/UefiRuntimeServicesTableLib.inf
+  UefiLib|MdePkg/Library/UefiLib/UefiLib.inf
+  MemoryAllocationLib|MdePkg/Library/MemoryAllocationLib/MemoryAllocationLib.inf
+  DevicePathLib|MdePkg/Library/DevicePathLib/DevicePathLib.inf
+  HobLib|MdePkg/Library/HobLib/HobLib.inf
+  PcdLib|MdePkg/Library/PcdLib/PcdLib.inf
+  QcomGpioLib|Silicon/Qualcomm/Lib/QcomGpioLib/QcomGpioLib.inf
+  QcomI2cLib|Silicon/Qualcomm/Lib/QcomI2cLib/QcomI2cLib.inf
+  QcomSpmiLib|Silicon/Qualcomm/Lib/QcomSpmiLib/QcomSpmiLib.inf
+  QcomClockLib|Silicon/Qualcomm/Lib/QcomClockLib/QcomClockLib.inf
+  QcomPmicLib|Silicon/Qualcomm/Lib/QcomPmicLib/QcomPmicLib.inf
+  QcomUsbLib|Silicon/Qualcomm/Lib/QcomUsbLib/QcomUsbLib.inf
+  QcomMhiLib|Silicon/Qualcomm/Lib/QcomMhiLib/QcomMhiLib.inf
+  QcomUfsLib|Silicon/Qualcomm/Lib/QcomUfsLib/QcomUfsLib.inf
+  QcomDisplayLib|Silicon/Qualcomm/Lib/QcomDisplayLib/QcomDisplayLib.inf
+  SiliciumPlatformLib|Silicium-ACPI/Silicon/Qualcomm/Lib/SiliciumPlatformLib/SiliciumPlatformLib.inf
+  SiliciumAcpiLib|Silicium-ACPI/Silicon/Qualcomm/Lib/SiliciumAcpiLib/SiliciumAcpiLib.inf
+  SiliciumSmcLib|Silicium-ACPI/Silicon/Qualcomm/Lib/SiliciumSmcLib/SiliciumSmcLib.inf
+  SiliciumDisplayLib|Silicium-ACPI/Silicon/Qualcomm/Lib/SiliciumDisplayLib/SiliciumDisplayLib.inf
+
+[Protocols]
+  gEfiDevicePathProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiPlatformDriverOverrideProtocolGuid
+  gEfiAcpiTableProtocolGuid
+  gEfiSmbiosProtocolGuid
+  gEfiMemoryAttributeProtocolGuid
