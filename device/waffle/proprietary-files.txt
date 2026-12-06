@@ -1,0 +1,78 @@
+# OnePlus 12 (waffle) proprietary files
+# Extracted from OnePlus 12 firmware using extract-files.py
+
+# GPU firmware
+vendor/firmware/a750_gmu.bin
+vendor/firmware/a750_gmu.bin.sig
+vendor/firmware/a750_squash.bin
+vendor/firmware/a750_squash.bin.sig
+
+# Wi-Fi firmware (WCN7850)
+vendor/firmware/ath12k/WCN7850/hw2.0/firmware-6.bin
+vendor/firmware/ath12k/WCN7850/hw2.0/firmware-6.bin.sig
+vendor/firmware/ath12k/WCN7850/hw2.0/board-2.bin
+vendor/firmware/ath12k/WCN7850/hw2.0/board-2.bin.sig
+vendor/firmware/ath12k/WCN7850/hw2.0/regdb.bin
+vendor/firmware/ath12k/WCN7850/hw2.0/regdb.bin.sig
+
+# Bluetooth firmware (WCN7850)
+vendor/firmware/bluetooth/WCN7850/hci_qca.bin
+vendor/firmware/bluetooth/WCN7850/hci_qca.bin.sig
+
+# Audio firmware (ADSP)
+vendor/firmware/audio/adsp.b00
+vendor/firmware/audio/adsp.b01
+vendor/firmware/audio/adsp.b02
+vendor/firmware/audio/adsp.b03
+vendor/firmware/audio/adsp.b04
+vendor/firmware/audio/adsp.b05
+vendor/firmware/audio/adsp.b06
+vendor/firmware/audio/adsp.b07
+vendor/firmware/audio/adsp.b08
+vendor/firmware/audio/adsp.b09
+vendor/firmware/audio/adsp.b10
+vendor/firmware/audio/adsp.b11
+vendor/firmware/audio/adsp.b12
+vendor/firmware/audio/adsp.mdt
+vendor/firmware/audio/adsp.mdt.sig
+
+# Display panel firmware
+vendor/firmware/panel/s6e3fc3_fhd_cmd_mode.bin
+vendor/firmware/panel/s6e3fc3_fhd_cmd_mode.bin.sig
+
+# Touch firmware (Synaptics S3910)
+vendor/firmware/touch/s3910_fw.bin
+vendor/firmware/touch/s3910_fw.bin.sig
+
+# Camera firmware
+vendor/firmware/camera/*.bin
+
+# Sensors firmware
+vendor/firmware/sensors/*.bin
+
+# Modem firmware
+vendor/firmware/modem/*
+
+# ADSP PMIC firmware
+vendor/firmware/adsp/*
+
+# GPU PLL firmware
+vendor/firmware/gpu/pll92.bin
+
+# SMMU firmware
+vendor/firmware/smmu/*
+
+# TrustZone firmware
+vendor/firmware/tz/*
+
+# UEFI firmware
+vendor/firmware/uefi/*
+
+# WLAN MHI firmware
+vendor/firmware/wlan/mhi/*
+
+# Video firmware
+vendor/firmware/video/*
+
+# Devauth firmware
+vendor/firmware/devauth/*

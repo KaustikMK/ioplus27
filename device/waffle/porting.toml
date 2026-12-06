@@ -1,0 +1,105 @@
+# OnePlus 12 (waffle) porting record
+# Status tracking for each area
+
+[porting]
+os = "ipados-27.0.1-24A446"
+repo = "YOUR_GITHUB/hakios-xnu-kernel-waffle"
+device = "waffle"
+
+[areas]
+# Boot areas
+boot = "planned"
+cpu = "planned"
+memory = "planned"
+diagnostics = "planned"
+
+# Display & Input
+display = "planned"
+input = "planned"
+
+# GPU
+gpu = "planned"
+metal = "planned"
+gles = "planned"
+
+# Storage
+storage = "planned"
+
+# Network
+network = "planned"
+wifi = "planned"
+bluetooth = "planned"
+
+# Audio
+audio = "planned"
+
+# Power
+power = "planned"
+battery = "planned"
+thermal = "planned"
+
+# Modem
+modem = "planned"
+
+# Camera
+camera = "planned"
+
+# Sensors
+sensors = "planned"
+
+# USB
+usb = "planned"
+
+# Video encode/decode
+video_encode = "planned"
+video_decode = "planned"
+
+# Security
+security = "planned"
+
+# Components used
+[components]
+# Base
+ArmDTPlatform = "in-progress"
+ArmCpu = "in-progress"
+DarwinBoot = "planned"
+XnuPrelink = "planned"
+
+# Board-specific
+WafflePreflight = "planned"
+WaffleUfs = "planned"
+RamBlock = "planned"
+GopFramebuffer = "planned"
+AppleKeyStoreState = "planned"
+
+# GPU
+Adreno750 = "planned"
+AdrenoMetal = "planned"
+
+# Input
+WaffleTouch = "planned"
+WaffleButtons = "planned"
+
+# Wi-Fi
+Ath12kWifi = "planned"
+
+# Bluetooth
+QcaBluetooth = "planned"
+
+# Audio
+WaffleAudio = "planned"
+
+# Battery
+WaffleBattery = "planned"
+
+# Haptic
+WaffleHaptic = "planned"
+
+# Torch
+WaffleTorch = "planned"
+
+# Baseband
+QcomBaseband = "planned"
+
+# USB
+QcomDwc3 = "planned"

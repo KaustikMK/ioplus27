@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/dts-v1/;
+/include/ "sm8650.dtsi"
+
+/ {
+    model = "OnePlus 12";
+    compatible = "oneplus,waffle", "qcom,sm8650";
+
+    wlan {
+        compatible = "qcom,wcn7850";
+        unixnu,adt-name = "wlan";
+        status = "okay";
+    };
+
+    bluetooth {
+        device_type = "bluetooth";
+        compatible = "qcom,wcn7850-bt";
+        unixnu,adt-name = "bluetooth";
+        transport-encoding = <1>;
+        transport-speed = <3200000>;
+        status = "okay";
+    };
+
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0 0x80000000 0 0x80000000>;
+    };
+
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        splash_region: framebuffer@b8000000 {
+            label = "cont_splash_region";
+            reg = <0 0xb8000000 0 0x2b00000>;
+            no-map;
+        };
+    };
+};
+
+// CPU clusters: SM8650 has 1xX4 + 3xA720 + 2xA720 + 2xA520
+// Map to E/P clusters for scheduler
+&cpu0 { unixnu,cluster-type = "P"; };  // X4 prime
+&cpu1 { unixnu,cluster-type = "P"; };  // A720 perf
+&cpu2 { unixnu,cluster-type = "P"; };  // A720 perf
+&cpu3 { unixnu,cluster-type = "P"; };  // A720 perf
+&cpu4 { unixnu,cluster-type = "P"; };  // A720 perf
+&cpu5 { unixnu,cluster-type = "P"; };  // A720 perf
+&cpu6 { unixnu,cluster-type = "E"; };  // A520 efficiency
+&cpu7 { unixnu,cluster-type = "E"; };  // A520 efficiency
+
+&ufs { status = "okay"; };
+&ufsphy { status = "okay"; };
+&gpu { status = "okay"; };
+&gmu { status = "okay"; };
+&gpu_smmu { status = "okay"; };
+
+// Touch: Synaptics S3910
+&touch {
+    compatible = "synaptics,s3910";
+    unixnu,adt-name = "touch";
+    status = "okay";
+};
+
+// Audio: ADSP AudioReach + NXP TFA9874
+&audio {
+    compatible = "qcom,sm8650-audio";
+    unixnu,adt-name = "audio";
+    status = "okay";
+};
+
+// Battery: ADSP PMIC
+&battery {
+    compatible = "qcom,pmic-rtr-adsp-apps";
+    unixnu,adt-name = "battery";
+    status = "okay";
+};
+
+// Haptic
+&haptic {
+    compatible = "qcom,sm8650-haptic";
+    unixnu,adt-name = "haptic";
+    status = "okay";
+};
+
+// Torch
+&torch {
+    compatible = "qcom,sm8650-torch";
+    unixnu,adt-name = "torch";
+    status = "okay";
+};
+
+// Buttons
+&buttons {
+    compatible = "oneplus,waffle-buttons";
+    unixnu,adt-name = "buttons";
+    status = "okay";
+};
+
+// Alert Slider
+&alert_slider {
+    compatible = "oneplus,alert-slider";
+    unixnu,adt-name = "alert-slider";
+    status = "okay";
+};

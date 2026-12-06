@@ -1,0 +1,15 @@
+[[source]]
+kind = "soc"
+name = "sm8650"
+git = "https://github.com/UniXNU/UniXNU-sm8650-common.git"
+commit = "main"
+
+[[source]]
+kind = "arch"
+git = "https://github.com/UniXNU/UniXNU-arch-common.git"
+commit = "main"
+
+[[source]]
+kind = "os"
+git = "https://github.com/UniXNU/UniXNU-os-common.git"
+commit = "main"

@@ -1,0 +1,305 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// SM8650 (Snapdragon 8 Gen 3) SoC device tree include
+// Based on Qualcomm SM8650 documentation and OneiOS SM8650 DTS
+
+/ {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    compatible = "qcom,sm8650";
+    model = "Qualcomm SM8650";
+
+    cpus {
+        #address-cells = <2>;
+        #size-cells = <0>;
+        cpu0: cpu@0 {
+            device_type = "cpu";
+            compatible = "arm,cortex-x4";
+            reg = <0x0 0x0>;
+            enable-method = "psci";
+            clocks = <&gcc GCC_CPU0_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu0_opp_table>;
+            #cooling-cells = <2>;
+        };
+        cpu1: cpu@100 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a720";
+            reg = <0x0 0x100>;
+            enable-method = "psci";
+            clocks = <&gcc GCC_CPU1_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu1_opp_table>;
+            #cooling-cells = <2>;
+        };
+        cpu2: cpu@200 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a720";
+            reg = <0x0 0x200>;
+            enable-method = "psci";
+            clocks = <&gcc GCC_CPU2_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu1_opp_table>;
+            #cooling-cells = <2>;
+        };
+        cpu3: cpu@300 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a720";
+            reg = <0x0 0x300>;
+            enable-method = "psci";
+            clocks = <&gcc GCC_CPU3_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu1_opp_table>;
+            #cooling-cells = <2>;
+        };
+        cpu4: cpu@400 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a720";
+            reg = <0x0 0x400>;
+            enable-method = "psci";
+            clocks = <&gcc GCC_CPU4_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu1_opp_table>;
+            #cooling-cells = <2>;
+        };
+        cpu5: cpu@500 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a720";
+            reg = <0x0 0x500>;
+            enable-method = "psci";
+            clocks = <&gcc GCC_CPU5_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu1_opp_table>;
+            #cooling-cells = <2>;
+        };
+        cpu6: cpu@10000 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a520";
+            reg = <0x0 0x10000>;
+            enable-method = "psci";
+            clocks = <&gcc GCC_CPU6_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu6_opp_table>;
+            #cooling-cells = <2>;
+        };
+        cpu7: cpu@10100 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a520";
+            reg = <0x0 0x10100>;
+            enable-method = "psci";
+            clocks = <&gcc GCC_CPU7_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu6_opp_table>;
+            #cooling-cells = <2>;
+        };
+    };
+
+    // CPU OPP tables (placeholder - need actual frequencies/voltages)
+    cpu0_opp_table: opp-table-0 {
+        compatible = "operating-points-v2";
+        opp-shared;
+        opp-3300000000 {
+            opp-hz = /bits/ 64 <3300000000>;
+            opp-microvolt = <1100000>;
+            opp-microvolt-L0 = <1050000>;
+            opp-microvolt-L1 = <1150000>;
+            clock-latency-ns = <300000>;
+        };
+    };
+
+    cpu1_opp_table: opp-table-1 {
+        compatible = "operating-points-v2";
+        opp-shared;
+        opp-3200000000 {
+            opp-hz = /bits/ 64 <3200000000>;
+            opp-microvolt = <1050000>;
+            opp-microvolt-L0 = <1000000>;
+            opp-microvolt-L1 = <1100000>;
+            clock-latency-ns = <300000>;
+        };
+    };
+
+    cpu6_opp_table: opp-table-6 {
+        compatible = "operating-points-v2";
+        opp-shared;
+        opp-2300000000 {
+            opp-hz = /bits/ 64 <2300000000>;
+            opp-microvolt = <900000>;
+            opp-microvolt-L0 = <850000>;
+            opp-microvolt-L1 = <950000>;
+            clock-latency-ns = <300000>;
+        };
+    };
+
+    // Timer
+    timer {
+        compatible = "arm,armv8-timer";
+        interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
+                     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
+                     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
+                     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>;
+        arm,cpu-registers-not-fw-configured;
+    };
+
+    // PSCI
+    psci {
+        compatible = "arm,psci-1.0", "arm,psci-0.2";
+        method = "smc";
+    };
+
+    // GCC (Global Clock Controller)
+    gcc: clock-controller@400000 {
+        compatible = "qcom,sm8650-gcc";
+        reg = <0 0x00400000 0 0x100000>;
+        #clock-cells = <1>;
+        #reset-cells = <1>;
+    };
+
+    // GPU
+    gpu: gpu@0 {
+        compatible = "qcom,adreno-750";
+        reg = <0 0x0 0 0x1000000>;  // Placeholder
+        interrupts = <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_GPU_CLK>;
+        clock-names = "gpu";
+        assigned-clocks = <&gcc GCC_GPU_CLK>;
+        assigned-clock-rates = <680000000>;
+        status = "disabled";
+    };
+
+    gmu: gmu@0 {
+        compatible = "qcom,gmu-750";
+        reg = <0 0x0 0 0x100000>;  // Placeholder
+        interrupts = <GIC_SPI 121 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_GMU_CLK>;
+        clock-names = "gmu";
+        status = "disabled";
+    };
+
+    gpu_smmu: gpu-smmu@0 {
+        compatible = "qcom,sm8650-gpu-smmu";
+        reg = <0 0x0 0 0x10000>;  // Placeholder
+        #iommu-cells = <1>;
+        status = "disabled";
+    };
+
+    // UFS
+    ufs: ufs@0 {
+        compatible = "qcom,sm8650-ufs";
+        reg = <0 0x0 0 0x10000>;  // Placeholder
+        interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_UFS_CLK>;
+        clock-names = "ufs";
+        status = "disabled";
+    };
+
+    ufsphy: ufs-phy@0 {
+        compatible = "qcom,sm8650-ufsphy";
+        reg = <0 0x0 0 0x10000>;  // Placeholder
+        clocks = <&gcc GCC_UFS_PHY_CLK>;
+        clock-names = "phy";
+        status = "disabled";
+    };
+
+    // PCIe for Wi-Fi (WCN7850)
+    pcie_wlan: pcie@0 {
+        compatible = "qcom,sm8650-pcie";
+        reg = <0 0x0 0 0x10000>;  // Placeholder
+        interrupts = <GIC_SPI 140 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_PCIE_WLAN_CLK>;
+        clock-names = "pcie";
+        #address-cells = <3>;
+        #size-cells = <2>;
+        ranges;
+        status = "disabled";
+
+        wlan: wifi@0,0 {
+            compatible = "qcom,wcn7850";
+            reg = <0x0 0x0 0x0 0x0 0x0>;
+            status = "disabled";
+        };
+    };
+
+    // I2C for touch
+    i2c_touch: i2c@0 {
+        compatible = "qcom,geni-i2c";
+        reg = <0 0x0 0 0x1000>;  // Placeholder
+        interrupts = <GIC_SPI 150 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_I2C_TOUCH_CLK>;
+        clock-names = "i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        status = "disabled";
+
+        touch: touch@20 {
+            compatible = "synaptics,s3910";
+            reg = <0x20>;
+            interrupt-parent = <&gpio>;
+            interrupts = <10 IRQ_TYPE_EDGE_FALLING>;
+            status = "disabled";
+        };
+    };
+
+    // Audio ADSP
+    adsp: adsp@0 {
+        compatible = "qcom,sm8650-adsp";
+        reg = <0 0x0 0 0x100000>;  // Placeholder
+        interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_ADSP_CLK>;
+        clock-names = "adsp";
+        status = "disabled";
+    };
+
+    // PMIC
+    pmic: pmic@0 {
+        compatible = "qcom,pm8550";
+        reg = <0 0x0 0 0x10000>;  // Placeholder
+        interrupt-parent = <&gpio>;
+        interrupts = <5 IRQ_TYPE_LEVEL_HIGH>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        status = "disabled";
+    };
+
+    // GPIO
+    gpio: gpio@0 {
+        compatible = "qcom,sm8650-gpio";
+        reg = <0 0x0 0 0x10000>;  // Placeholder
+        gpio-controller;
+        #gpio-cells = <2>;
+        interrupt-controller;
+        #interrupt-cells = <2>;
+        status = "disabled";
+    };
+
+    // USB DWC3
+    dwc3: usb@0 {
+        compatible = "synopsys,dwc3";
+        reg = <0 0x0 0 0x10000>;  // Placeholder
+        interrupts = <GIC_SPI 170 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_USB_CLK>;
+        clock-names = "usb";
+        dr_mode = "peripheral";
+        status = "disabled";
+    };
+
+    // Reserved memory for splash
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        splash_region: framebuffer@b8000000 {
+            label = "cont_splash_region";
+            reg = <0 0xb8000000 0 0x2b00000>;
+            no-map;
+        };
+    };
+};
+
+// Interrupt controller
+&gic {
+    compatible = "arm,gic-v3";
+    #interrupt-cells = <3>;
+    interrupt-controller;
+    reg = <0 0x0 0 0x10000>, <0 0x0 0 0x10000>;
+    interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_HIGH)>;
+};

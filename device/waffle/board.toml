@@ -1,0 +1,262 @@
+schema_version = 2
+
+[board]
+name = "waffle"
+soc = "SM8650"
+description = "OnePlus 12 (CPH2581/PJD110)"
+kit = "waffle"
+soc_source = "sm8650"
+os_profile = "ipados-27.0.1-24A446"
+
+[userdata]
+first_lba = 3094592
+last_lba = 64007162
+lba_bytes = 4096
+
+[kernel]
+defconfig = "waffle_ipados27_defconfig"
+archives = [
+    "build-corecrypto-14.py",
+    "build-corecrypto-14.py --namespace",
+    "component:ArmDTPlatform",
+    "component:ArmCpu",
+    "build-libpthread-kernel.py",
+    "component:WaffleUfs",
+    "build-waffle-source-storage.py --policy-dir scripts/policies/ipados-27.0.1-24A446",
+    "component:RamBlock",
+    "component:Adreno750",
+    "fetch-waffle-dts.py",
+    "fetch-adreno-inputs.py",
+    "prepare-waffle-gmu.py",
+    "prepare-waffle-gpu-smmu.py",
+    "prepare-waffle-gmu-votes.py",
+    "build-adreno750-kits.py",
+    "build-adreno750-accelerator.py",
+    "component:AppleKeyStoreState",
+    "build-gop-legacy-display-27.py",
+    "build-fileset-release-reference.py --tree . --lto"
+]
+config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
+patch_series = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu-12377/series"]
+
+[firmware]
+config = "waffle"
+dsc = "Platforms/OnePlus/wafflePkg/waffle.dsc"
+fd = "Build/wafflePkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+preflight = [
+    "scripts/fetch-waffle-dts.py",
+    "scripts/download-waffle-firmware.py",
+    "scripts/extract-waffle-firmware.py --delete-archive",
+    "scripts/import-waffle-uefi.py",
+    "scripts/check-waffle.py"
+]
+submodules = ["Common/Mu", "Common/Mu_OEM_Sample", "Silicium-ACPI", "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
+patches = ["Resources/MuPatches/Gic-Spurious.patch"]
+packages = [
+    "{uefi}",
+    "{uefi}/Platforms/OnePlus",
+    "{tree}/package",
+    "{tree}/drivers/DarwinBoot",
+    "{edk2}",
+    "{uefi}/Common/Mu",
+    "{uefi}/Common/Mu_OEM_Sample",
+    "{uefi}/Silicon/Qualcomm",
+    "{uefi}/Silicon/Silicium",
+    "{uefi}/Silicium-ACPI",
+    "{uefi}/Silicium-ACPI/Platforms/OnePlus",
+    "{uefi}/Silicium-ACPI/Silicon/Qualcomm"
+]
+
+[firmware.image]
+url = "https://example.com/placeholder-firmware.tgz"
+sha256 = "placeholder"
+md5 = "placeholder"
+bytes = 0
+
+[firmware.defines]
+ENABLE_SECUREBOOT = "1"
+DEVICE_MODEL = "waffle"
+MEMORY_PROTECTION = "TRUE"
+SHIP_MODE = "FALSE"
+BUILDID_STRING = "waffle-research"
+WAFFLE_BOOT_GUARD = "1"
+
+[payload]
+volume = "WAFFLEESP"
+size_mib = 176
+root_policies = "{tree}/build/waffle-source-storage/root-policies.bin"
+loader = "firmware"
+title = "Boot"
+dram_size = "0x80000000"
+skip_setup_tool = "scripts/seed-data-skip-setup.py"
+panic_screen = true
+kernel_args = [
+    "-v", "serial=3", "debug=0x14e", "kt_fixed_zones=120", "-no_slto_panic",
+    "use_contiguous_hint=0", "native-source-storage=1", "native-ufs-root=1",
+    "offline-mobile-graphics-load=1", "offline-mobile-graphics-client=1",
+    "offline-legacy-register=1", "offline-legacy-gop=1", "offline-legacy-unit-scale=2",
+    "offline-legacy-pm=1", "offline-legacy-validate=1", "offline-legacy-transfer=1",
+    "offline-legacy-cpu-present=1", "offline-legacy-phase=4", "offline-key-events=1",
+    "aks=1", "aks-sls=3", "offline-hid-input=1", "offline-hid-home=1",
+    "touch=4", "touch-hid=1", "buttons=1", "keyboard=1", "log=1", "smp=1",
+    "armcpu-spi-ipi=1", "armcpu-self-ipi=1", "data-persist=2", "adsp=2",
+    "audio=12", "wifi=5", "bluetooth=1", "backlight=1", "cpufreq=4",
+    "gpu-power=9", "gpu-metal=1", "fb-gpu=1", "fb-bgra=1", "dpu-scanout=2",
+    "no-lc=1", "vsync=120", "vsync-fixed=1", "gpu-dcvs=1", "disable-watchdogd=1",
+    "lite=1", "gpu-addon=1", "usb=1", "appsync=1"
+]
+
+[payload.runtime]
+tool = "scripts/build-boot-runtime.py"
+target = "ios27"
+build = "24A446"
+data_gib = 215
+skip_setup = true
+trust_components = ["StaticTrustCache", "Cryptex1,SystemTrustCache", "Cryptex1,AppTrustCache"]
+wallpapers = ["ipados27", "ipados27-floating"]
+audio_tool = "scripts/build-waffle-audio-hal.py"
+audio_target = "arm64e-apple-ios27.0"
+audio_system_plugins = ["BTAudioHALPlugin.driver"]
+wifi_tool = "scripts/build-wifi-userspace.py"
+wifi_target = "ios27"
+wifi_launchd_cache = true
+firmware_tools = ["scripts/stage-video-firmware.py", "scripts/stage-devauth-firmware.py"]
+wifi_bin_prefix = "wifi-bin"
+bluetooth_tool = "scripts/build-bluetooth-userspace.py"
+bluetooth_target = "ios27"
+appsync = true
+
+[payload.runtime.launchd_job_environment."com.apple.iconservices.iconservicesagent"]
+FORCE_SOFTWARE_RENDERER = "0"
+CI_ENABLE_METAL_GPU = "0"
+
+[payload.install]
+title = "Install and boot"
+confirm = "ERASE all iPadOS user data and install again?"
+confirm_titles = ["Erase Data, skip Hello, boot", "Erase Data, show Hello, boot"]
+confirm_args = ["data-reset=1", "data-reset=2"]
+
+[payload.adt]
+chip_id = "8142"
+owned_memory_size = "0x130000000"
+packed_data_ramdisk = true
+persistent_data = true
+unique_chip_id = "required"
+
+[bootimg]
+dtb = "build/waffle/waffle.dtb"
+dtb_node = [
+    { path = "/reserved-memory/splash_region", props = [
+        { name = "label", type = "s", value = "cont_splash_region" },
+        { name = "reg", type = "x", value = ["0x0", "0xb8000000", "0x0", "0x2b00000"] }
+    ]}
+]
+
+[bootimg.image]
+ramdisk_compression = "uefi-chunks"
+ramdisk_max_bytes = 199229440
+
+[device_tree]
+source = "device:dts/waffle.dts"
+include_dirs = ["soc:dts"]
+
+[components]
+include = [
+    "ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot",
+    "WafflePreflight", "WaffleUfs", "RamBlock", "GopFramebuffer",
+    "AppleKeyStoreState", "Adreno750", "AdrenoMetal"
+]
+
+[adt]
+
+[adt.product]
+
+[adt.product.string]
+model = "J120AP"
+artwork-display-gamut = "sRGB"
+
+[adt.product.u32]
+thin-bezel = 1
+
+[adt.defaults]
+
+[adt.defaults.u32]
+sleep-disabled = 1
+vmm-present = 1
+kern.maxvnodes = 32768
+
+[adt.chosen.u32]
+kernel-ctrr-to-be-enabled = 0
+
+[adt.buttons]
+
+[adt.buttons.string]
+compatible = "buttons"
+device_type = "buttons"
+
+[adt.buttons.strings]
+button-names = ["hold", "voldown", "volup"]
+
+[adt.buttons.u32]
+home-button-type = 2
+
+[package]
+unixnu = "../UniXNU"
+
+[package.defconfig]
+"ipados-27.0.1-24A446" = "waffle_ipados27_defconfig"
+
+[os_overrides.ipados-27.0.1-24A446.kernel.prelink]
+roots = [
+    "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+    "com.apple.driver.AppleARMPlatform",
+    "com.apple.driver.AppleARMWatchdogTimer",
+    "com.apple.driver.AppleAudioClockLibs",
+    "com.apple.driver.AppleEffaceableStorage",
+    "com.apple.driver.AppleIISController",
+    "com.apple.driver.AppleM2ScalerCSCDriver",
+    "com.apple.driver.AppleMobileFileIntegrity",
+    "com.apple.driver.ApplePMGR",
+    "com.apple.driver.IODARTFamily",
+    "com.apple.filesystems.apfs",
+    "com.apple.iokit.CoreAnalyticsFamily",
+    "com.apple.iokit.IOAVFamily",
+    "com.apple.iokit.IOAudio2Family",
+    "com.apple.iokit.IOCECFamily",
+    "com.apple.iokit.IOCryptoAcceleratorFamily",
+    "com.apple.iokit.IOGPUFamily",
+    "com.apple.iokit.IOHDCPFamily",
+    "com.apple.iokit.IOMobileGraphicsFamily",
+    "com.apple.iokit.IOReportFamily",
+    "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+    "com.apple.iokit.IOStorageFamily",
+    "com.apple.iokit.IOSurface",
+    "com.apple.kec.Libm",
+    "com.apple.kec.corecrypto",
+    "com.apple.kext.AppleMatch",
+    "com.apple.kext.CoreTrust",
+    "com.apple.security.AppleImage4",
+    "com.apple.security.sandbox",
+    "com.apple.iokit.IOHIDFamily",
+    "com.apple.iokit.IOHIDEventDriver",
+    "com.apple.iokit.IOUSBDeviceFamily",
+    "com.apple.driver.AppleUSBXDCI",
+    "com.apple.driver.AppleUSBDeviceMux",
+    "com.apple.iokit.IOUSBHostFamily",
+    "com.apple.driver.usb.AppleUSBXHCI",
+    "com.apple.driver.usb.AppleUSBHub",
+    "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+    "com.apple.driver.usb.IOUSBHostHIDDevice",
+    "com.apple.iokit.IOUSBMassStorageDriver",
+    "com.apple.iokit.IOSCSIArchitectureModelFamily",
+    "com.apple.iokit.IOSCSIBlockCommandsDevice",
+    "!com.apple.driver.AppleOnboardSerial",
+    "!com.apple.driver.AppleSMC"
+]
+
+[os_overrides.ipados-27.0.1-24A446.payload.runtime]
+target = "ios27"
+build = "24A446"
+data_gib = 215
+skip_setup = true
+gpu_addon = true
