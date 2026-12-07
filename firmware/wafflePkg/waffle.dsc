@@ -96,7 +96,7 @@
   #
   # CPU
   #
-  SiliciumPkg/Drivers/CpuDxe/CpuDxe.inf
+  ArmPkg/Drivers/CpuDxe/CpuDxe.inf
 
   #
   # PCI
