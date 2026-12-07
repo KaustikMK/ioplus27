@@ -93,11 +93,11 @@ jobs:
       - name: Build wafflePkg UEFI
         env:
           WORKSPACE: /home/runner/work/ioplus27/ioplus27/Mu-Silicium
-          PACKAGES_PATH: ${{ github.workspace }}:${{ github.workspace }}/Mu-Silicium:${{ github.workspace }}/Mu-Silicium/Common/Mu:${{ github.workspace }}/Mu-Silicium/Common/Mu_OEM_Sample:${{ github.workspace }}/Mu-Silicium/Mu_Basecore:${{ github.workspace }}/Mu-Silicium/Silicon/Qualcomm:${{ github.workspace }}/Mu-Silicium/Silicon/Silicium:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Platforms/OnePlus:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Silicon/Qualcomm
+          PACKAGES_PATH: ${{ github.workspace }}/firmware:${{ github.workspace }}:${{ github.workspace }}/Mu-Silicium:${{ github.workspace }}/Mu-Silicium/Common/Mu:${{ github.workspace }}/Mu-Silicium/Common/Mu_OEM_Sample:${{ github.workspace }}/Mu-Silicium/Mu_Basecore:${{ github.workspace }}/Mu-Silicium/Silicon/Qualcomm:${{ github.workspace }}/Mu-Silicium/Silicon/Silicium:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Platforms/OnePlus:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Silicon/Qualcomm
         run: |
           cd Mu-Silicium
           export WORKSPACE=$(pwd)
-          export PACKAGES_PATH=$WORKSPACE:$WORKSPACE/Common/Mu:$WORKSPACE/Common/Mu_OEM_Sample:$WORKSPACE/Mu_Basecore:$WORKSPACE/Silicon/Qualcomm:$WORKSPACE/Silicon/Silicium:$WORKSPACE/Silicium-ACPI:$WORKSPACE/Silicium-ACPI/Platforms/OnePlus:$WORKSPACE/Silicium-ACPI/Silicon/Qualcomm:$GITHUB_WORKSPACE
+          export PACKAGES_PATH=$WORKSPACE:$WORKSPACE/Common/Mu:$WORKSPACE/Common/Mu_OEM_Sample:$WORKSPACE/Mu_Basecore:$WORKSPACE/Silicon/Qualcomm:$WORKSPACE/Silicon/Silicium:$WORKSPACE/Silicium-ACPI:$WORKSPACE/Silicium-ACPI/Platforms/OnePlus:$WORKSPACE/Silicium-ACPI/Silicon/Qualcomm:$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/firmware
           export EDK_TOOLS_PATH=$WORKSPACE/Mu_Basecore/BaseTools
           export PYTHON_COMMAND=python3
           export PATH=$WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike:$PATH
