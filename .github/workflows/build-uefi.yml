@@ -129,6 +129,9 @@ jobs:
           echo "=== Check Universal/Acpi directory ==="
           ls -la Mu_Basecore/MdeModulePkg/Universal/Acpi/ 2>/dev/null || echo "Acpi NOT FOUND in Universal"
           find Mu_Basecore/MdeModulePkg/Universal/Acpi -name "*.inf" 2>/dev/null | head -20 || echo "No .inf files in Acpi"
+          echo "=== Full Acpi tree ==="
+          ls -la Mu_Basecore/MdeModulePkg/Universal/Acpi/ 2>/dev/null || echo "Acpi NOT FOUND"
+          find Mu_Basecore/MdeModulePkg/Universal/Acpi -type d 2>/dev/null | head -30
           
           echo "=== Full Mu_Basecore tree ==="
           ls -la Mu_Basecore/ | head -30
