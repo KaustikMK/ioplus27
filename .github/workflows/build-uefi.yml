@@ -56,14 +56,26 @@ jobs:
             python3-venv \
             git
 
-      - name: Install Python dependencies
+      - name: Set up Mu build environment
         run: |
           python3 -m pip install --user --break-system-packages \
-            edk2toolext \
-            edk2toollib \
             pycryptodome \
             construct \
             pyyaml
+          
+          # Install mu_repo (provides edk2toolext, edk2toollib, stuart)
+          python3 -m pip install --user --break-system-packages \
+            --index-url https://pypi.org/simple \
+            --extra-index-url https://github.com/microsoft/mu_repo/releases/download/v1.0.0 \
+            mu-repo==1.0.0 || true
+          
+          # If mu-repo not on PyPI, install from GitHub
+          if ! python3 -c "import edk2toolext" 2>/dev/null; then
+            python3 -m pip install --user --break-system-packages \
+              git+https://github.com/microsoft/mu_repo.git@main#subdirectory=edk2toolext \
+              git+https://github.com/microsoft/mu_repo.git@main#subdirectory=edk2toollib \
+              git+https://github.com/microsoft/mu_repo.git@main#subdirectory=mu_pip
+          fi
 
       - name: Initialize Mu-Silicium submodules
         run: |
@@ -89,14 +101,26 @@ jobs:
           # Build using the wafflePkg from the main repo (copied to Mu-Silicium for build)
           cp -r ${{ github.workspace }}/firmware/wafflePkg/* Platforms/OnePlus/wafflePkg/
           
-          build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
-                -a AARCH64 \
-                -b ${{ github.event.inputs.target || 'DEBUG' }} \
-                -t CLANGPDB \
-                -n $(nproc) \
-                -D FD_BASE=0x84000000 \
-                -D FD_SIZE=0x04000000 \
-                -D FD_BLOCKS=0x4000
+          # Use stuart from mu_repo if available, otherwise use edk2 build directly
+          if command -v stuart &> /dev/null; then
+            stuart --verbose build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
+              -a AARCH64 \
+              -b ${{ github.event.inputs.target || 'DEBUG' }} \
+              -t CLANGPDB \
+              -n $(nproc) \
+              -D FD_BASE=0x84000000 \
+              -D FD_SIZE=0x04000000 \
+              -D FD_BLOCKS=0x4000
+          else
+            build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
+              -a AARCH64 \
+              -b ${{ github.event.inputs.target || 'DEBUG' }} \
+              -t CLANGPDB \
+              -n $(nproc) \
+              -D FD_BASE=0x84000000 \
+              -D FD_SIZE=0x04000000 \
+              -D FD_BLOCKS=0x4000
+          fi
 
       - name: Upload UEFI FD
         uses: actions/upload-artifact@v4
