@@ -163,6 +163,12 @@ jobs:
           ls -la $WORKSPACE/Conf/
           
           # Use stuart from mu_repo if available, otherwise use edk2 build directly
+          echo "=== Final PACKAGES_PATH for build ==="
+          echo "$PACKAGES_PATH" | tr ':' '\n'
+          echo "=== Checking MdeModulePkg.dec exists ==="
+          find $PACKAGES_PATH -name "MdeModulePkg.dec" 2>/dev/null | head -5
+          
+          # Use stuart from mu_repo if available, otherwise use edk2 build directly
           if command -v stuart &> /dev/null; then
             stuart --verbose build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
               -a AARCH64 \
