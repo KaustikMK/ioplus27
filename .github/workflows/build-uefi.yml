@@ -101,11 +101,14 @@ jobs:
           export EDK_TOOLS_PATH=$WORKSPACE/Mu_Basecore/BaseTools
           export PYTHON_COMMAND=python3
           export PATH=$WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike:$PATH
-          export CONF_PATH=$WORKSPACE/Mu_Basecore/BaseTools/Conf
+          export CONF_PATH=$WORKSPACE/Conf
           
           # Build using the wafflePkg from the main repo (copied to Mu-Silicium for build)
           mkdir -p Platforms/OnePlus/wafflePkg
           cp -r ${{ github.workspace }}/firmware/wafflePkg/* Platforms/OnePlus/wafflePkg/
+          
+          # Copy Conf directory to workspace (where build tool expects tools_def.txt)
+          cp -r Mu_Basecore/BaseTools/Conf $WORKSPACE/Conf
           
           # Use stuart from mu_repo if available, otherwise use edk2 build directly
           if command -v stuart &> /dev/null; then
