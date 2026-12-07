@@ -90,6 +90,7 @@ jobs:
           cd Mu-Silicium
           make -C Mu_Basecore/BaseTools/Source/C -j$(nproc)
 
+      # Build UEFI with proper Mu-Silicium submodules
       - name: Build wafflePkg UEFI
         env:
           WORKSPACE: /home/runner/work/ioplus27/ioplus27/Mu-Silicium
