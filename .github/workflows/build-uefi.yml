@@ -102,6 +102,7 @@ jobs:
           export PYTHON_COMMAND=python3
           
           # Build using the wafflePkg from the main repo (copied to Mu-Silicium for build)
+          mkdir -p Platforms/OnePlus/wafflePkg
           cp -r ${{ github.workspace }}/firmware/wafflePkg/* Platforms/OnePlus/wafflePkg/
           
           # Use stuart from mu_repo if available, otherwise use edk2 build directly
