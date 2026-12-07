@@ -167,9 +167,12 @@ jobs:
           echo "$PACKAGES_PATH" | tr ':' '\n'
           echo "=== Checking MdeModulePkg.dec exists ==="
           find $PACKAGES_PATH -name "MdeModulePkg.dec" 2>/dev/null | head -5
+          echo "=== Checking PciHostBridgeDxe.inf exists ==="
+          find $PACKAGES_PATH -name "PciHostBridgeDxe.inf" 2>/dev/null | head -5
           
           # Use stuart from mu_repo if available, otherwise use edk2 build directly
           if command -v stuart &> /dev/null; then
+            echo "=== Using stuart ==="
             stuart --verbose build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
               -a AARCH64 \
               -b ${{ github.event.inputs.target || 'DEBUG' }} \
@@ -179,6 +182,10 @@ jobs:
               -D FD_SIZE=0x04000000 \
               -D FD_BLOCKS=0x4000
           else
+            echo "=== Using build command ==="
+            echo "PACKAGES_PATH=$PACKAGES_PATH"
+            echo "WORKSPACE=$WORKSPACE"
+            echo "EDK_TOOLS_PATH=$EDK_TOOLS_PATH"
             build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
               -a AARCH64 \
               -b ${{ github.event.inputs.target || 'DEBUG' }} \
