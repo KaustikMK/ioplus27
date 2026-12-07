@@ -81,6 +81,13 @@ jobs:
           cd Mu-Silicium
           export WORKSPACE=$(pwd)
           export PACKAGES_PATH=$WORKSPACE:$WORKSPACE/Common/Mu:$WORKSPACE/Common/Mu_OEM_Sample:$WORKSPACE/Mu_Basecore:$WORKSPACE/Silicon:$WORKSPACE/Silicon/Qualcomm:$WORKSPACE/Silicon/Silicium:$WORKSPACE/Silicium-ACPI:$WORKSPACE/Silicium-ACPI/Platforms/OnePlus:$WORKSPACE/Silicium-ACPI/Silicon/Qualcomm:$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/firmware:$GITHUB_WORKSPACE/firmware/wafflePkg
+
+          # Debug: Print actual PACKAGES_PATH
+          echo "=== Actual PACKAGES_PATH ==="
+          echo "$PACKAGES_PATH" | tr ':' '\n' | while read path; do
+            echo "  Path: $path"
+            ls -la "$path" 2>/dev/null | head -5 || echo "    NOT FOUND or empty"
+          done
           export EDK_TOOLS_PATH=$WORKSPACE/Mu_Basecore/BaseTools
           export PYTHON_COMMAND=python3
           export PATH=$WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike:$PATH
