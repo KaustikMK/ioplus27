@@ -60,29 +60,12 @@ jobs:
           cd Mu-Silicium
           git submodule update --init --recursive
 
-      - name: Install Python dependencies from submodules
+      - name: Install Python dependencies
         run: |
           python3 -m pip install --user --break-system-packages \
             pycryptodome \
             construct \
             pyyaml
-          
-          # Install edk2toolext and edk2toollib from local submodules
-          # These are in Common/Mu (mu_repo) which is a submodule of Mu-Silicium
-          if [ -d "Mu-Silicium/Common/Mu" ]; then
-            pip install --user --break-system-packages \
-              Mu-Silicium/Common/Mu/edk2toolext \
-              Mu-Silicium/Common/Mu/edk2toollib \
-              Mu-Silicium/Common/Mu/mu_pip || true
-          fi
-          
-          # Fallback: try to install from Mu_Silicium submodule paths
-          if ! python3 -c "import edk2toolext" 2>/dev/null; then
-            echo "edk2toolext not found, checking submodule paths..."
-            find Mu-Silicium -name "setup.py" -path "*/edk2toolext/*" -execdir pip install --user --break-system-packages . \;
-            find Mu-Silicium -name "setup.py" -path "*/edk2toollib/*" -execdir pip install --user --break-system-packages . \;
-            find Mu-Silicium -name "setup.py" -path "*/mu_pip/*" -execdir pip install --user --break-system-packages . \;
-          fi
 
       - name: Build BaseTools
         run: |
@@ -93,11 +76,11 @@ jobs:
       - name: Build wafflePkg UEFI
         env:
           WORKSPACE: /home/runner/work/ioplus27/ioplus27/Mu-Silicium
-          PACKAGES_PATH: ${{ github.workspace }}/firmware/wafflePkg:${{ github.workspace }}/firmware:${{ github.workspace }}:${{ github.workspace }}/Mu-Silicium:${{ github.workspace }}/Mu-Silicium/Common/Mu:${{ github.workspace }}/Mu-Silicium/Common/Mu_OEM_Sample:${{ github.workspace }}/Mu-Silicium/Mu_Basecore:${{ github.workspace }}/Mu-Silicium/Mu_Basecore/MdeModulePkg:${{ github.workspace }}/Mu-Silicium/Silicon:${{ github.workspace }}/Mu-Silicium/Silicon/Qualcomm:${{ github.workspace }}/Mu-Silicium/Silicon/Silicium:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Platforms/OnePlus:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Silicon/Qualcomm
+          PACKAGES_PATH: ${{ github.workspace }}/firmware/wafflePkg:${{ github.workspace }}/firmware:${{ github.workspace }}:${{ github.workspace }}/Mu-Silicium:${{ github.workspace }}/Mu-Silicium/Common/Mu:${{ github.workspace }}/Mu-Silicium/Common/Mu_OEM_Sample:${{ github.workspace }}/Mu-Silicium/Mu_Basecore:${{ github.workspace }}/Mu-Silicium/Silicon:${{ github.workspace }}/Mu-Silicium/Silicon/Qualcomm:${{ github.workspace }}/Mu-Silicium/Silicon/Silicium:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Platforms/OnePlus:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Silicon/Qualcomm
         run: |
           cd Mu-Silicium
           export WORKSPACE=$(pwd)
-          export PACKAGES_PATH=$WORKSPACE:$WORKSPACE/Common/Mu:$WORKSPACE/Common/Mu_OEM_Sample:$WORKSPACE/Mu_Basecore:$WORKSPACE/Mu_Basecore/MdeModulePkg:$WORKSPACE/Silicon:$WORKSPACE/Silicon/Qualcomm:$WORKSPACE/Silicon/Silicium:$WORKSPACE/Silicium-ACPI:$WORKSPACE/Silicium-ACPI/Platforms/OnePlus:$WORKSPACE/Silicium-ACPI/Silicon/Qualcomm:$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/firmware:$GITHUB_WORKSPACE/firmware/wafflePkg
+          export PACKAGES_PATH=$WORKSPACE:$WORKSPACE/Common/Mu:$WORKSPACE/Common/Mu_OEM_Sample:$WORKSPACE/Mu_Basecore:$WORKSPACE/Silicon:$WORKSPACE/Silicon/Qualcomm:$WORKSPACE/Silicon/Silicium:$WORKSPACE/Silicium-ACPI:$WORKSPACE/Silicium-ACPI/Platforms/OnePlus:$WORKSPACE/Silicium-ACPI/Silicon/Qualcomm:$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/firmware:$GITHUB_WORKSPACE/firmware/wafflePkg
           export EDK_TOOLS_PATH=$WORKSPACE/Mu_Basecore/BaseTools
           export PYTHON_COMMAND=python3
           export PATH=$WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike:$PATH
