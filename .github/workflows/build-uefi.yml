@@ -103,12 +103,37 @@ jobs:
           export PATH=$WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike:$PATH
           export CONF_PATH=$WORKSPACE/Conf
           
+          # Debug: check directory structure
+          echo "=== Debug: Directory structure ==="
+          ls -la Mu_Basecore/BaseTools/
+          echo "=== Check Conf directory ==="
+          ls -la Mu_Basecore/BaseTools/Conf/ 2>/dev/null || echo "Conf directory NOT FOUND in Mu_Basecore/BaseTools/"
+          find Mu_Basecore -name "tools_def.txt" 2>/dev/null || echo "tools_def.txt NOT FOUND in Mu_Basecore"
+          
           # Build using the wafflePkg from the main repo (copied to Mu-Silicium for build)
           mkdir -p Platforms/OnePlus/wafflePkg
           cp -r ${{ github.workspace }}/firmware/wafflePkg/* Platforms/OnePlus/wafflePkg/
           
           # Copy Conf directory to workspace (where build tool expects tools_def.txt)
-          cp -r Mu_Basecore/BaseTools/Conf $WORKSPACE/Conf
+          if [ -d "Mu_Basecore/BaseTools/Conf" ]; then
+            cp -r Mu_Basecore/BaseTools/Conf $WORKSPACE/Conf
+            echo "Copied Conf directory to $WORKSPACE/Conf"
+            ls -la $WORKSPACE/Conf/
+          else
+            echo "ERROR: Mu_Basecore/BaseTools/Conf not found!"
+            # Try to find Conf directory elsewhere
+            find . -name "tools_def.txt" -type f 2>/dev/null | head -5
+            exit 1
+          fi
+          
+          # Verify Conf directory exists in workspace
+          if [ ! -f "$WORKSPACE/Conf/tools_def.txt" ]; then
+            echo "ERROR: tools_def.txt not found in $WORKSPACE/Conf/"
+            exit 1
+          fi
+          
+          echo "=== Conf directory verified ==="
+          ls -la $WORKSPACE/Conf/
           
           # Use stuart from mu_repo if available, otherwise use edk2 build directly
           if command -v stuart &> /dev/null; then
