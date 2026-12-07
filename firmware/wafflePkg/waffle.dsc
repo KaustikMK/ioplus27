@@ -101,7 +101,7 @@
   #
   # PCI
   #
-  ArmPkg/Drivers/PciHostBridgeDxe/PciHostBridgeDxe.inf
+  MdeModulePkg/Universal/PciHostBridgeDxe/PciHostBridgeDxe.inf
 
   #
   # RAM Manager
