@@ -126,6 +126,10 @@ jobs:
           ls -la Mu_Basecore/MdeModulePkg/Universal/ 2>/dev/null || echo "Universal NOT FOUND in MdeModulePkg"
           find Mu_Basecore/MdeModulePkg -name "PciHostBridgeDxe.inf" 2>/dev/null || echo "PciHostBridgeDxe.inf NOT FOUND in MdeModulePkg"
           
+          echo "=== Check Universal/Acpi directory ==="
+          ls -la Mu_Basecore/MdeModulePkg/Universal/Acpi/ 2>/dev/null || echo "Acpi NOT FOUND in Universal"
+          find Mu_Basecore/MdeModulePkg/Universal/Acpi -name "*.inf" 2>/dev/null | head -20 || echo "No .inf files in Acpi"
+          
           echo "=== Full Mu_Basecore tree ==="
           ls -la Mu_Basecore/ | head -30
           echo "=== Check .dec files ==="
