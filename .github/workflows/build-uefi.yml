@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 120
     
     steps:
-      - name: Checkout repository
+      - name: Checkout repository with submodules
         uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -36,7 +36,7 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install dependencies
+      - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -56,31 +56,34 @@ jobs:
             python3-venv \
             git
 
-      - name: Set up Mu build environment
+      - name: Initialize Mu-Silicium submodules
+        run: |
+          cd Mu-Silicium
+          git submodule update --init --recursive --depth=1
+
+      - name: Install Python dependencies from submodules
         run: |
           python3 -m pip install --user --break-system-packages \
             pycryptodome \
             construct \
             pyyaml
           
-          # Install mu_repo (provides edk2toolext, edk2toollib, stuart)
-          python3 -m pip install --user --break-system-packages \
-            --index-url https://pypi.org/simple \
-            --extra-index-url https://github.com/microsoft/mu_repo/releases/download/v1.0.0 \
-            mu-repo==1.0.0 || true
-          
-          # If mu-repo not on PyPI, install from GitHub
-          if ! python3 -c "import edk2toolext" 2>/dev/null; then
-            python3 -m pip install --user --break-system-packages \
-              git+https://github.com/microsoft/mu_repo.git@main#subdirectory=edk2toolext \
-              git+https://github.com/microsoft/mu_repo.git@main#subdirectory=edk2toollib \
-              git+https://github.com/microsoft/mu_repo.git@main#subdirectory=mu_pip
+          # Install edk2toolext and edk2toollib from local submodules
+          # These are in Common/Mu (mu_repo) which is a submodule of Mu-Silicium
+          if [ -d "Mu-Silicium/Common/Mu" ]; then
+            pip install --user --break-system-packages \
+              Mu-Silicium/Common/Mu/edk2toolext \
+              Mu-Silicium/Common/Mu/edk2toollib \
+              Mu-Silicium/Common/Mu/mu_pip || true
           fi
-
-      - name: Initialize Mu-Silicium submodules
-        run: |
-          cd Mu-Silicium
-          git submodule update --init --recursive --depth=1
+          
+          # Fallback: try to install from Mu_Silicium submodule paths
+          if ! python3 -c "import edk2toolext" 2>/dev/null; then
+            echo "edk2toolext not found, checking submodule paths..."
+            find Mu-Silicium -name "setup.py" -path "*/edk2toolext/*" -execdir pip install --user --break-system-packages . \;
+            find Mu-Silicium -name "setup.py" -path "*/edk2toollib/*" -execdir pip install --user --break-system-packages . \;
+            find Mu-Silicium -name "setup.py" -path "*/mu_pip/*" -execdir pip install --user --break-system-packages . \;
+          fi
 
       - name: Build BaseTools
         run: |
