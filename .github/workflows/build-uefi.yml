@@ -59,6 +59,14 @@ jobs:
           git clone --recurse-submodules https://github.com/Project-Silicium/Mu-Silicium.git Mu-Silicium
           cd Mu-Silicium
           git submodule update --init --recursive
+          
+          echo "=== Post-clone Mu-Silicium submodule status ==="
+          git submodule status --recursive
+          
+          echo "=== Check Mu_Basecore after clone ==="
+          ls -la Mu_Basecore/ 2>/dev/null || echo "Mu_Basecore NOT FOUND"
+          ls -la Mu_Basecore/MdeModulePkg/ 2>/dev/null || echo "MdeModulePkg NOT FOUND in Mu_Basecore"
+          find Mu_Basecore -name "*.dec" 2>/dev/null | head -10
 
       - name: Install Python dependencies
         run: |
