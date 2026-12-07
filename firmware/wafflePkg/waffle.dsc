@@ -101,7 +101,7 @@
   #
   # PCI
   #
-  SiliciumPkg/Drivers/PciHostBridgeDxe/PciHostBridgeDxe.inf
+  ArmPkg/Drivers/PciHostBridgeDxe/PciHostBridgeDxe.inf
 
   #
   # RAM Manager
@@ -138,49 +138,49 @@
   !include QcomPkg/Extra.fdf.inc
 
   #
-  # Display
+  # Display - use SimpleFbDxe from SiliciumPkg (available)
   #
-  INF SiliciumPkg/Drivers/DisplayDxe/DisplayDxe.inf
+  INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
 
   #
-  # Storage
+  # Storage - UFS
   #
-  INF SiliciumPkg/Drivers/UfsDxe/UfsDxe.inf
+  INF MdeModulePkg/Universal/UfsDxe/UfsDxe.inf
 
   #
   # USB
   #
-  INF SiliciumPkg/Drivers/UsbDxe/UsbDxe.inf
+  INF MdeModulePkg/Universal/UsbDxe/UsbDxe.inf
 
   #
   # Serial
   #
-  INF SiliciumPkg/Drivers/SerialDxe/SerialDxe.inf
+  INF MdeModulePkg/Universal/SerialDxe/SerialDxe.inf
 
   #
-  # GPIO
+  # GPIO - platform specific, use QcomPkg if available
   #
-  INF SiliciumPkg/Drivers/GpioDxe/GpioDxe.inf
+  # INF QcomPkg/Drivers/GpioDxe/GpioDxe.inf
 
   #
   # RNG
   #
-  INF SiliciumPkg/Drivers/RngDxe/RngDxe.inf
+  INF MdeModulePkg/Universal/RngDxe/RngDxe.inf
 
   #
   # TPM
   #
-  INF SiliciumPkg/Drivers/Tpm2Dxe/Tpm2Dxe.inf
+  INF MdeModulePkg/Universal/Tpm2Dxe/Tpm2Dxe.inf
 
   #
   # Watchdog
   #
-  INF SiliciumPkg/Drivers/WatchdogDxe/WatchdogDxe.inf
+  INF MdeModulePkg/Universal/WatchdogDxe/WatchdogDxe.inf
 
   #
   # Boot Manager
   #
-  INF SiliciumPkg/Drivers/BootManagerDxe/BootManagerDxe.inf
+  INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
 
   #
   # Shell
