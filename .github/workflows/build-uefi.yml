@@ -100,7 +100,7 @@ jobs:
           export PACKAGES_PATH=$WORKSPACE:$WORKSPACE/Common/Mu:$WORKSPACE/Common/Mu_OEM_Sample:$WORKSPACE/Mu_Basecore:$WORKSPACE/Silicon/Qualcomm:$WORKSPACE/Silicon/Silicium:$WORKSPACE/Silicium-ACPI:$WORKSPACE/Silicium-ACPI/Platforms/OnePlus:$WORKSPACE/Silicium-ACPI/Silicon/Qualcomm
           export EDK_TOOLS_PATH=$WORKSPACE/Mu_Basecore/BaseTools
           export PYTHON_COMMAND=python3
-          export PATH=$WORKSPACE/Mu_Basecore/BaseTools/Source/C/bin:$PATH
+          export PATH=$WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike:$PATH
           
           # Build using the wafflePkg from the main repo (copied to Mu-Silicium for build)
           mkdir -p Platforms/OnePlus/wafflePkg
@@ -117,7 +117,7 @@ jobs:
               -D FD_SIZE=0x04000000 \
               -D FD_BLOCKS=0x4000
           else
-            $WORKSPACE/Mu_Basecore/BaseTools/Source/C/bin/build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
+            build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
               -a AARCH64 \
               -b ${{ github.event.inputs.target || 'DEBUG' }} \
               -t CLANGPDB \
