@@ -1,0 +1,41 @@
+## @file
+# ACPI Tables for OnePlus 12 (waffle)
+#
+# Copyright (c) Microsoft Corporation.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AcpiTables
+  FILE_GUID                      = EA17CDFB-30F1-4CC0-8BB8-7BF51482F74A
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AcpiTablesEntryPoint
+
+[Sources]
+  AcpiTables.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  Silicon/Qualcomm/QcomPkg.dec
+  Silicium-ACPI/SiliciumAcpiPkg.dec
+
+[LibraryClasses]
+  BaseLib|MdePkg/Library/BaseLib/BaseLib.inf
+  BaseMemoryLib|MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf
+  DebugLib|MdePkg/Library/DebugLib/DebugLib.inf
+  UefiBootServicesTableLib|MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib.inf
+  UefiRuntimeServicesTableLib|MdePkg/Library/UefiRuntimeServicesTableLib/UefiRuntimeServicesTableLib.inf
+  DevicePathLib|MdePkg/Library/DevicePathLib/DevicePathLib.inf
+  HobLib|MdePkg/Library/HobLib/HobLib.inf
+  PcdLib|MdePkg/Library/PcdLib/PcdLib.inf
+  SiliciumAcpiLib|Silicium-ACPI/Silicon/Qualcomm/Lib/SiliciumAcpiLib/SiliciumAcpiLib.inf
+  SiliciumPlatformLib|Silicium-ACPI/Silicon/Qualcomm/Lib/SiliciumPlatformLib/SiliciumPlatformLib.inf
+  SiliciumSmcLib|Silicium-ACPI/Silicon/Qualcomm/Lib/SiliciumSmcLib/SiliciumSmcLib.inf
+
+[Protocols]
+  gEfiAcpiTableProtocolGuid
+  gEfiSmbiosProtocolGuid

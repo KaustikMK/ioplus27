@@ -1,0 +1,116 @@
+name: Build OnePlus 12 (waffle) UEFI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firmware/wafflePkg/**'
+      - '.github/workflows/build-uefi.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Build target'
+        required: true
+        default: 'DEBUG'
+        type: choice
+        options:
+          - DEBUG
+          - RELEASE
+
+jobs:
+  build-uefi:
+    name: Build wafflePkg UEFI (${{ github.event.inputs.target || 'DEBUG' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            clang \
+            lld \
+            llvm \
+            cmake \
+            ninja-build \
+            libssl-dev \
+            uuid-dev \
+            nasm \
+            acpica-tools \
+            device-tree-compiler \
+            u-boot-tools \
+            python3-pip \
+            python3-venv \
+            git
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m pip install --user --break-system-packages \
+            edk2toolext \
+            edk2toollib \
+            pycryptodome \
+            construct \
+            pyyaml
+
+      - name: Initialize Mu-Silicium submodules
+        run: |
+          cd Mu-Silicium
+          git submodule update --init --recursive --depth=1
+
+      - name: Build BaseTools
+        run: |
+          cd Mu-Silicium
+          make -C Mu_Basecore/BaseTools/Source/C -j$(nproc)
+
+      - name: Build wafflePkg UEFI
+        env:
+          WORKSPACE: /home/runner/work/ioplus27/ioplus27/Mu-Silicium
+          PACKAGES_PATH: ${{ github.workspace }}/Mu-Silicium:${{ github.workspace }}/Mu-Silicium/Common/Mu:${{ github.workspace }}/Mu-Silicium/Common/Mu_OEM_Sample:${{ github.workspace }}/Mu-Silicium/Mu_Basecore:${{ github.workspace }}/Mu-Silicium/Silicon/Qualcomm:${{ github.workspace }}/Mu-Silicium/Silicon/Silicium:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Platforms/OnePlus:${{ github.workspace }}/Mu-Silicium/Silicium-ACPI/Silicon/Qualcomm
+        run: |
+          cd Mu-Silicium
+          export WORKSPACE=$(pwd)
+          export PACKAGES_PATH=$WORKSPACE:$WORKSPACE/Common/Mu:$WORKSPACE/Common/Mu_OEM_Sample:$WORKSPACE/Mu_Basecore:$WORKSPACE/Silicon/Qualcomm:$WORKSPACE/Silicon/Silicium:$WORKSPACE/Silicium-ACPI:$WORKSPACE/Silicium-ACPI/Platforms/OnePlus:$WORKSPACE/Silicium-ACPI/Silicon/Qualcomm
+          export EDK_TOOLS_PATH=$WORKSPACE/Mu_Basecore/BaseTools
+          export PYTHON_COMMAND=python3
+          
+          # Build using the wafflePkg from the main repo (copied to Mu-Silicium for build)
+          cp -r ${{ github.workspace }}/firmware/wafflePkg/* Platforms/OnePlus/wafflePkg/
+          
+          build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
+                -a AARCH64 \
+                -b ${{ github.event.inputs.target || 'DEBUG' }} \
+                -t CLANGPDB \
+                -n $(nproc) \
+                -D FD_BASE=0x84000000 \
+                -D FD_SIZE=0x04000000 \
+                -D FD_BLOCKS=0x4000
+
+      - name: Upload UEFI FD
+        uses: actions/upload-artifact@v4
+        with:
+          name: SILICIUM_UEFI_${{ github.event.inputs.target || 'DEBUG' }}.fd
+          path: Mu-Silicium/Build/wafflePkg/${{ github.event.inputs.target || 'DEBUG' }}_CLANGPDB/FV/SILICIUM_UEFI.fd
+          retention-days: 30
+
+  # Also build the UniXNU kernel when the UEFI is ready
+  # (This would require iOS SDK which is not available in CI)
+  # build-kernel:
+  #   needs: build-uefi
+  #   runs-on: macos-latest  # or self-hosted with iOS SDK
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Build UniXNU
+  #       run: ./unixnu build --device device/waffle --uefi path/to/uefi

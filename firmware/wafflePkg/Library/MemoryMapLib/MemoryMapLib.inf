@@ -1,0 +1,32 @@
+## @file
+# Memory Map Library for OnePlus 12 (waffle)
+#
+# Copyright (c) Microsoft Corporation.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = MemoryMapLib
+  FILE_GUID                      = EA17CDFB-30F1-4CC0-8BB8-7BF51482F748
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = MemoryMapLib|AARCH64
+
+[Sources]
+  MemoryMap.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+
+[LibraryClasses]
+  BaseLib|MdePkg/Library/BaseLib/BaseLib.inf
+  BaseMemoryLib|MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf
+  DebugLib|MdePkg/Library/DebugLib/DebugLib.inf
+  HobLib|MdePkg/Library/HobLib/HobLib.inf
+  PcdLib|MdePkg/Library/PcdLib/PcdLib.inf
+
+[FixedPcd]
+  gArmTokenSpaceGuid.PcdSystemMemoryBase|0x80000000
+  gArmTokenSpaceGuid.PcdSystemMemorySize|0x80000000

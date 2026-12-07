@@ -1,0 +1,34 @@
+## @file
+# Configuration Map Library for OnePlus 12 (waffle)
+#
+# Copyright (c) Microsoft Corporation.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ConfigurationMapLib
+  FILE_GUID                      = EA17CDFB-30F1-4CC0-8BB8-7BF51482F749
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = ConfigurationMapLib|AARCH64
+
+[Sources]
+  ConfigurationMap.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+  QcomPkg/QcomPkg.dec
+
+[LibraryClasses]
+  BaseLib|MdePkg/Library/BaseLib/BaseLib.inf
+  BaseMemoryLib|MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf
+  DebugLib|MdePkg/Library/DebugLib/DebugLib.inf
+  HobLib|MdePkg/Library/HobLib/HobLib.inf
+  PcdLib|MdePkg/Library/PcdLib/PcdLib.inf
+  QcomGpioLib|Silicon/Qualcomm/Lib/QcomGpioLib/QcomGpioLib.inf
+  QcomI2cLib|Silicon/Qualcomm/Lib/QcomI2cLib/QcomI2cLib.inf
+  QcomSpmiLib|Silicon/Qualcomm/Lib/QcomSpmiLib/QcomSpmiLib.inf
+  QcomClockLib|Silicon/Qualcomm/Lib/QcomClockLib/QcomClockLib.inf
+  QcomPmicLib|Silicon/Qualcomm/Lib/QcomPmicLib/QcomPmicLib.inf
