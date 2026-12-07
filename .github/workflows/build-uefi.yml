@@ -170,6 +170,12 @@ jobs:
           echo "=== Checking PciHostBridgeDxe.inf exists ==="
           find $PACKAGES_PATH -name "PciHostBridgeDxe.inf" 2>/dev/null | head -5
           
+          # Check if build command exists
+          echo "=== Checking build command ==="
+          which build || echo "build not in PATH"
+          ls -la $WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike/ 2>/dev/null | head -20 || echo "BinWrappers not found"
+          ls -la $WORKSPACE/Mu_Basecore/BaseTools/Source/C/ 2>/dev/null | head -20 || echo "Source/C not found"
+          
           # Use stuart from mu_repo if available, otherwise use edk2 build directly
           if command -v stuart &> /dev/null; then
             echo "=== Using stuart ==="
@@ -186,14 +192,22 @@ jobs:
             echo "PACKAGES_PATH=$PACKAGES_PATH"
             echo "WORKSPACE=$WORKSPACE"
             echo "EDK_TOOLS_PATH=$EDK_TOOLS_PATH"
-            build -p Platforms/OnePlus/wafflePkg/waffle.dsc \
-              -a AARCH64 \
-              -b ${{ github.event.inputs.target || 'DEBUG' }} \
-              -t CLANGPDB \
-              -n $(nproc) \
-              -D FD_BASE=0x84000000 \
-              -D FD_SIZE=0x04000000 \
-              -D FD_BLOCKS=0x4000
+            # Use full path to build command
+            BUILD_CMD=$WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike/build
+            if [ -f "$BUILD_CMD" ]; then
+              echo "Using build at $BUILD_CMD"
+              $BUILD_CMD -p Platforms/OnePlus/wafflePkg/waffle.dsc \
+                -a AARCH64 \
+                -b ${{ github.event.inputs.target || 'DEBUG' }} \
+                -t CLANGPDB \
+                -n $(nproc) \
+                -D FD_BASE=0x84000000 \
+                -D FD_SIZE=0x04000000 \
+                -D FD_BLOCKS=0x4000
+            else
+              echo "Build command not found at $BUILD_CMD"
+              exit 1
+            fi
           fi
 
       - name: Upload UEFI FD
