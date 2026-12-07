@@ -59,7 +59,7 @@ jobs:
       - name: Initialize Mu-Silicium submodules
         run: |
           cd Mu-Silicium
-          git submodule update --init --recursive --depth=1
+          git submodule update --init --recursive
 
       - name: Install Python dependencies from submodules
         run: |
@@ -111,6 +111,9 @@ jobs:
           ls -la Silicon/Silicium/ 2>/dev/null || echo "Silicon/Silicium directory NOT FOUND"
           ls -la Silicon/Silicium/SiliciumPkg/ 2>/dev/null || echo "SiliciumPkg directory NOT FOUND in Silicon/Silicium"
           ls -la Silicon/SiliciumPkg/ 2>/dev/null || echo "SiliciumPkg directory NOT FOUND in Silicon"
+          echo "=== Full Silicon tree ==="
+          find Silicon -type d -name "*Silicium*" 2>/dev/null | head -30
+          find Silicon -type d -name "*Pkg*" 2>/dev/null | head -30
           echo "=== Deep check SiliciumPkg ==="
           ls -la Silicon/Silicium/SiliciumPkg/Drivers/ 2>/dev/null || echo "Drivers directory NOT FOUND in SiliciumPkg"
           ls -la Silicon/Silicium/SiliciumPkg/Drivers/CpuDxe/ 2>/dev/null || echo "CpuDxe directory NOT FOUND in Drivers"
