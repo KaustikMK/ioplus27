@@ -119,9 +119,15 @@ jobs:
             cp -r Mu_Basecore/BaseTools/Conf $WORKSPACE/Conf
             echo "Copied Conf directory to $WORKSPACE/Conf"
             ls -la $WORKSPACE/Conf/
+            
+            # The build tool expects tools_def.txt, but Conf has tools_def.template
+            # Copy template to the expected filename
+            if [ -f "$WORKSPACE/Conf/tools_def.template" ]; then
+              cp $WORKSPACE/Conf/tools_def.template $WORKSPACE/Conf/tools_def.txt
+              echo "Copied tools_def.template to tools_def.txt"
+            fi
           else
             echo "ERROR: Mu_Basecore/BaseTools/Conf not found!"
-            # Try to find Conf directory elsewhere
             find . -name "tools_def.txt" -type f 2>/dev/null | head -5
             exit 1
           fi
