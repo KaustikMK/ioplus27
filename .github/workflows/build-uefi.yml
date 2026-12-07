@@ -128,6 +128,11 @@ jobs:
           ls -la Mu_Basecore/MdeModulePkg/Universal/ 2>/dev/null || echo "Universal NOT FOUND in MdeModulePkg"
           find Mu_Basecore/MdeModulePkg -name "PciHostBridgeDxe.inf" 2>/dev/null || echo "PciHostBridgeDxe.inf NOT FOUND in MdeModulePkg"
           
+          echo "=== Full Mu_Basecore tree ==="
+          ls -la Mu_Basecore/ | head -30
+          echo "=== Check .dec files ==="
+          find Mu_Basecore -name "*.dec" 2>/dev/null | head -10
+          
           # Build using the wafflePkg from the main repo (copied to Mu-Silicium for build)
           mkdir -p Platforms/OnePlus/wafflePkg
           cp -r ${{ github.workspace }}/firmware/wafflePkg/* Platforms/OnePlus/wafflePkg/
