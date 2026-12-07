@@ -101,6 +101,7 @@ jobs:
           export EDK_TOOLS_PATH=$WORKSPACE/Mu_Basecore/BaseTools
           export PYTHON_COMMAND=python3
           export PATH=$WORKSPACE/Mu_Basecore/BaseTools/BinWrappers/PosixLike:$PATH
+          export CONF_PATH=$WORKSPACE/Mu_Basecore/BaseTools/Conf
           
           # Build using the wafflePkg from the main repo (copied to Mu-Silicium for build)
           mkdir -p Platforms/OnePlus/wafflePkg
